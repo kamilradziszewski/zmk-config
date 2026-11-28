@@ -4,6 +4,8 @@ ZMK firmware for a **Ferris Sweep** (34 keys, Bluetooth, **nice!nano v2** per ha
 porting the kanata Colemak-DH config from
 [`kamilradziszewski/dotfiles`](https://github.com/kamilradziszewski/dotfiles) (`dot_config/kanata/`).
 
+**Kanata baseline:** [home-row-mods v1.0.0](https://github.com/kamilradziszewski/dotfiles/tree/kanata/home-row-mods/v1.0.0/dot_config/kanata/profiles/home-row-mods).
+
 The **keyboard emits Colemak-DH letters directly** — keep macOS on **US-QWERTY**,
 exactly like the kanata setup. The macOS side (Raycast, Leader-key, all shortcuts)
 is unchanged; the keyboard just sends the same chords.
@@ -70,12 +72,18 @@ Pair to macOS via **Bluetooth** (the **left** half is the central that talks to 
 |---|-------|-----------|--------------|
 | 0 | Base | always | Colemak-DH with bilateral opposite-hand home-row mods. Thumbs: LO=Backspace, LI=Space/Nav, RI=Enter/NumSym, RO=Tab/Forward Delete. Base-only modifier combos; **G+H = Esc**. `,`→⇧`'`, `.`→⇧`"`. |
 | 1 | NumSym | hold RI from Base | Digits 1–0, coding symbols, and shifted punctuation forks. |
-| 2 | Navigation | hold LI from Base | Window placement, browser history/tab shortcuts, arrows, display/media controls, Caps Word. Q enters FKeys. |
+| 2 | Navigation | hold LI from Base | Window placement, browser history/tab shortcuts, arrows, display/media controls, Caps Word. Q enters FKeys; Y is Play/Pause. Hold physical A and press D/F for previous/next Zellij session. |
 | 3 | Apps | hold physical M from Base | One-shot (3 s) layer: each letter sends `meh`+its Colemak-DH output. Thumbs: Leader (⌃F5), Raycast (⌃F6), ⌘. |
-| 4 | FKeys | Q from Navigation | F1–F12 with modifier keys; an F-key returns to Base on release; the layer expires after 3 s idle. |
+| 4 | FKeys | Q from Navigation | F1–F12 with modifier keys; an F-key returns to Base on release; the layer expires after 3 s idle. Bottom row: Bluetooth and firmware controls. |
 | 5 | Forward Delete | hold RO, then tap LI | Sends Forward Delete; all other keys pass through. |
+| 6–7 | Navigation Shift / Zellij Sessions | hold physical A in Navigation | A holds Shift; the conditional overlay remaps physical D/F only while Navigation is active. |
 
 Full per-key grids are in [`config/cradio.keymap`](config/cradio.keymap).
+
+**FKeys bottom row (physical QWERTY positions):** `C V B N M` select Bluetooth
+profiles 1–5, and `,` clears pairing for the selected profile. `X` and `.`
+reboot the left and right halves respectively; `Z` and `/` put the left and
+right halves into bootloader mode for flashing.
 
 ---
 
@@ -86,7 +94,7 @@ timing on the keyboard before relying on the new firmware.
 
 - **Home-row mods.** ZMK uses balanced positional hold-taps with
   `hold-trigger-key-positions`, `hold-trigger-on-release`,
-  `tapping-term-ms = 300`, and `require-prior-idle-ms = 150` to approximate
+  `tapping-term-ms = 220`, and `require-prior-idle-ms = 150` to approximate
   Kanata’s opposite-hand-release behavior. Kanata’s `neutral-keys` rules have no
   exact ZMK equivalent, so mod rolls and same-hand typing need testing.
 - **Thumb timing.** Kanata separates a 150 ms tap term from a 200 ms hold term.
@@ -95,16 +103,13 @@ timing on the keyboard before relying on the new firmware.
   timeout; the A/semicolon shift holds use sticky Shift with a 500 ms timeout
   and quick-release.
 - **FKeys idle timeout.** FKeys uses a 3 s sticky-layer timeout, re-armed by
-  modifier and otherwise-unused key presses. Each F-key macro holds the key
+  modifier and thumb key presses. Each F-key macro holds the key
   until physical release, then switches to Base. This approximates Kanata’s
   physical-idle timer; a modifier held for more than 3 s may still let the ZMK
   timeout expire.
 - **Modifier combos.** The ten Base-only modifier pairs use ZMK combos with
   `slow-release`, so the modifiers remain held until both combo keys are
   released. Their 25 ms window matches Kanata’s configured chord timeout.
-- **`next app window`** is mapped to **`Cmd+\``** (`LG(GRAVE)`), the real macOS
-  shortcut. kanata sent `M-nubs`; if your setup expects the ISO key, change it to
-  `LG(NON_US_BSLH)`.
 - **Keyboard backlight keys dropped.** Kanata’s `bldn`/`blup` (MacBook internal
   keyboard backlight) have no external-HID equivalent; those Navigation-layer
   positions are blocked. Display brightness still uses `C_BRI_DN/UP`.
