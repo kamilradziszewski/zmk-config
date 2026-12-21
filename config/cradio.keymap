@@ -22,7 +22,7 @@
 #define FORWARD_DELETE 5
 #define NAV_SHIFT 6
 #define ZELLIJ 7
-#define HOME_ROW_MOD_TERM_MS 220
+#define HOME_ROW_MOD_TERM_MS 150
 
 #define MEH(key) LC(LA(LS(key)))
 #define HYPER(key) LG(LC(LA(LS(key))))

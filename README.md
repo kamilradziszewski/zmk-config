@@ -94,7 +94,7 @@ timing on the keyboard before relying on the new firmware.
 
 - **Home-row mods.** ZMK uses balanced positional hold-taps with
   `hold-trigger-key-positions`, `hold-trigger-on-release`,
-  `tapping-term-ms = 220`, and `require-prior-idle-ms = 150` to approximate
+  `tapping-term-ms = 150`, and `require-prior-idle-ms = 150` to approximate
   Kanata’s opposite-hand-release behavior. Kanata’s `neutral-keys` rules have no
   exact ZMK equivalent, so mod rolls and same-hand typing need testing.
 - **Thumb timing.** Kanata separates a 150 ms tap term from a 200 ms hold term.
