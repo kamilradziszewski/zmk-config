@@ -32,17 +32,37 @@ snapshot, not a stable release; update both pins together when choosing another
 ZMK version. The nice!nano v2 target is `nice_nano@2.0.0//zmk`; the in-tree
 `cradio` shield is unchanged.
 
-## 2. Flash (drag-and-drop, no CLI)
+## 2. Flash on macOS (Finder or Terminal)
+
+Download and unzip the `firmware` artifact from the successful Actions run.
+Flash **one half at a time**: both halves mount as `NICENANO`.
 
 For **each half**:
+
 1. Leave the battery switch **OFF** and connect the half to your Mac with a USB
    **data** cable. USB powers the controller; the switch does not mount the drive.
 2. Double-tap the **reset** button to enter the bootloader. A USB drive named
    `NICENANO` should appear. If it doesn't, try a known-good data cable and
    double-tap **reset** again.
-3. Copy the matching `*_left*.uf2` or `*_right*.uf2` file onto the drive.
-   The half reboots automatically.
-4. Once it reboots, unplug USB and switch the battery **ON** for wireless use.
+3. In Finder, drag the matching `.uf2` file onto `NICENANO`. Alternatively,
+   in Terminal, run **only the command for the connected half**. These examples
+   assume you extracted the files to `~/Downloads/firmware/`.
+
+   **Left half:**
+
+   ```sh
+   cp -X ~/Downloads/firmware/cradio_left.uf2 /Volumes/NICENANO/
+   ```
+
+   **Right half:**
+
+   ```sh
+   cp -X ~/Downloads/firmware/cradio_right.uf2 /Volumes/NICENANO/
+   ```
+
+4. Wait for `NICENANO` to disappear as the controller reboots. Unplug USB
+   and switch the battery **ON** for wireless use. Repeat from step 1 for
+   the other half.
 
 **First time only:** after flashing both halves, also flash ZMK’s
 [`settings_reset`](https://zmk.dev/docs/troubleshooting/connection-issues#reset-procedure)
